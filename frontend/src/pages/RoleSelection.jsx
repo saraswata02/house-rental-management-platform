@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import Footer from "../components/Footer";
 import AuthNavbar from "../components/AuthNavbar";
 import "../styles/roleSelection.css";
 import api from "../utils/api";
@@ -46,7 +45,6 @@ function RoleSelection() {
         </div>
 
       </div>
-         <Footer />
     </div>
   );
 }

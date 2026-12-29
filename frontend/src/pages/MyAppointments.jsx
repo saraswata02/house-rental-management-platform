@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import "../styles/myAppointments.css";
 import api from "../utils/api";
 
@@ -388,7 +387,6 @@ function MyAppointments() {
           })
         )}
       </div>
-      <Footer />
     </div>
   );
 }

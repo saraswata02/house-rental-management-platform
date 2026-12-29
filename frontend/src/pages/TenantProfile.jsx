@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import "../styles/tenantProfile.css";
 import api from "../utils/api";
 
@@ -29,6 +28,7 @@ function TenantProfile() {
           localStorage.setItem("user", JSON.stringify({ ...currentUser, ...data }));
         }
         setProfileCompleted(Boolean(data.profileCompleted));
+        setEditing(!data.profileCompleted);
         setProfile({
           name: `${data.firstName} ${data.lastName}`,
           userId: data.userId,
@@ -59,10 +59,10 @@ function TenantProfile() {
   const handleSave = async () => {
     try {
       setSaving(true);
-      const [firstName, ...rest] = profile.name.split(" ");
+      const [firstName, ...rest] = profile.name.trim().split(/\s+/);
       const { data } = await api.put("/users/profile", {
         firstName,
-        lastName: rest.join(" "),
+        lastName: rest.join(" ") || firstName,
         phone: profile.phone,
         dob: profile.dob,
         gender: profile.gender,
@@ -80,8 +80,8 @@ function TenantProfile() {
         passwordSet: data.passwordSet ?? prev.passwordSet,
       }));
       setEditing(false);
-    } catch {
-      alert("Failed to save profile.");
+    } catch (error) {
+      alert(error.response?.data?.message || "Failed to save profile.");
     } finally {
       setSaving(false);
     }
@@ -121,6 +121,14 @@ function TenantProfile() {
     }
   };
 
+  const missingProfileFields = [
+    !profile.name.trim() && "Full name",
+    !profile.phone.trim() && "Phone",
+    !profile.dob && "Date of birth",
+    !profile.gender && "Gender",
+    !profile.passwordSet && "Password",
+  ].filter(Boolean);
+
   if (loading) return <div style={{ padding: "40px" }}>Loading profile...</div>;
 
   return (
@@ -128,6 +136,14 @@ function TenantProfile() {
       <Navbar />
       <div className="profile-container">
         <h1>My Profile</h1>
+        {!profileCompleted && (
+          <p role="status" style={{ marginBottom: "16px", color: "#92400e", background: "#fef3c7", padding: "12px 16px", borderRadius: "8px" }}>
+            Complete the required details below, save your changes, then mark your profile complete to unlock tenant features.
+            {!profile.passwordSet && " Set a password below to finish setting up your Google account."}
+            {missingProfileFields.length > 0 && ` Still needed: ${missingProfileFields.join(", ")}.`}
+            {missingProfileFields.length === 0 && editing && " Save your changes to enable profile completion."}
+          </p>
+        )}
         <div className="profile-card">
           <div className="profile-image-wrapper">
             <img src={profilePic} alt="Tenant" className="profile-image" />
@@ -190,14 +206,13 @@ function TenantProfile() {
             <button
               className="save-btn"
               onClick={handleCompleteProfile}
-              disabled={saving || editing || !profile.name.trim() || !profile.email.trim() || !profile.phone.trim() || !profile.dob || !profile.gender || !profile.passwordSet}
+              disabled={saving || editing || missingProfileFields.length > 0}
             >
               {saving ? "Confirming..." : "Mark Profile Completed"}
             </button>
           )}
         </div>
       </div>
-      <Footer />
     </div>
   );
 }

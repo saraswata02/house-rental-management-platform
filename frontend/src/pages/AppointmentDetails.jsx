@@ -1,5 +1,4 @@
 import OwnerNavbar from "../components/OwnerNavbar";
-import Footer from "../components/Footer";
 import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import ConfirmationModal from "../components/ConfirmationModal";
@@ -180,7 +179,6 @@ function AppointmentDetails() {
                 }}
             />
 
-            <Footer />
         </div>
     );
 }

@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import Footer from "../components/Footer";
 import AuthNavbar from "../components/AuthNavbar";
 import { useNavigate } from "react-router-dom";
 import "../styles/login.css";
@@ -101,7 +100,6 @@ function Login() {
           </button>
         </div>
       </div>
-      <Footer />
     </div>
   );
 }

@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import OwnerNavbar from "../components/OwnerNavbar";
-import Footer from "../components/Footer";
 import "../styles/ownerAppointments.css";
 import { useNavigate } from "react-router-dom";
 import api from "../utils/api";
@@ -133,7 +132,6 @@ function OwnerAppointments() {
         onRescheduleRequested={handleRescheduleDone}
       />
 
-      <Footer />
     </div>
   );
 }

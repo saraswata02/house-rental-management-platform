@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
 import "../styles/signup.css";
 import AuthNavbar from "../components/AuthNavbar";
@@ -182,7 +181,6 @@ function Signup() {
           </>
         )}
       </div>
-      <Footer />
     </div>
   );
 }

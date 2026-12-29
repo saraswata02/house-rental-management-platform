@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import OwnerNavbar from "../components/OwnerNavbar";
-import Footer from "../components/Footer";
 import { useParams, useNavigate } from "react-router-dom";
 import "../styles/editProperty.css";
 import api from "../utils/api";
@@ -337,7 +336,6 @@ function EditProperty() {
           }
         }}
       />
-      <Footer />
     </div>
   );
 }

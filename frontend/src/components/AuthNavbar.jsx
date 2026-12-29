@@ -1,10 +1,11 @@
 import "../styles/authnavbar.css";
+import BrandLogo from "./BrandLogo";
 
 function AuthNavbar() {
   return (
     <header className="auth-navbar">
 
-      <h2>SMARTRENT-AI</h2>
+      <BrandLogo />
 
     </header>
   );

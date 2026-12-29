@@ -44,7 +44,7 @@ function SubscriptionModal({ isOpen, onClose, onUpgraded }) {
         {success ? (
           <div className="subscription-success-box">
             <div className="success-badge-icon">🎉</div>
-            <h2>Welcome to SmartRentAI Pro!</h2>
+            <h2>Welcome to Rentify Pro!</h2>
             <p>Your account has been upgraded. You now have unlimited available dates for all your properties!</p>
           </div>
         ) : (
@@ -52,7 +52,7 @@ function SubscriptionModal({ isOpen, onClose, onUpgraded }) {
             <div className="pro-pill">⭐ PRO SUBSCRIPTION</div>
             <h2>Unlock Unlimited Visit Dates</h2>
             <p className="modal-lead">
-              The free tier includes up to <strong>3 visit dates</strong> per property. Upgrade to <strong>SmartRentAI Pro</strong> to add unlimited dates and boost your listing visibility!
+              The free tier includes up to <strong>3 visit dates</strong> per property. Upgrade to <strong>Rentify Pro</strong> to add unlimited dates and boost your listing visibility!
             </p>
 
             {error && <p className="pro-error-msg">{error}</p>}

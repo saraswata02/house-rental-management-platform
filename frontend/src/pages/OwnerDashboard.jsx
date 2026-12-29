@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import OwnerNavbar from "../components/OwnerNavbar";
-import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
 import "../styles/ownerDashboard.css";
 import OwnerSlider from "../components/OwnerSlider";
@@ -154,7 +153,6 @@ function OwnerDashboard() {
         </div>
       </div>
 
-      <Footer />
     </div>
   );
 }

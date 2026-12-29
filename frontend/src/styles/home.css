@@ -69,22 +69,6 @@ body{
     z-index:9999;
 }
 
-.auth-navbar h2{
-
-    color:white;
-
-    font-size:34px;
-
-    font-weight:800;
-
-    letter-spacing:1px;
-
-    text-shadow:
-        0 0 8px cyan,
-        0 0 16px #00aaff,
-        0 0 28px #7b2cff;
-}
-
 .home .footer{
 
     background:rgba(255,255,255,0.08);

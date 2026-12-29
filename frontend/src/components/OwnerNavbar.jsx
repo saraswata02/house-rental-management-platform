@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+import BrandLogo from "./BrandLogo";
 import "../styles/navbar.css";
 
 function OwnerNavbar() {
@@ -14,7 +15,7 @@ function OwnerNavbar() {
     <header className="navbar">
 
       <div className="logo">
-        <h2>SMARTRENT-AI</h2>
+        <BrandLogo />
       </div>
 
       <nav className="nav-links">

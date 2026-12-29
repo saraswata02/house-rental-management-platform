@@ -1,6 +1,6 @@
-# SmartrentAI Frontend Application
+# Rentify Frontend Application
 
-This directory contains the React 19 + Vite frontend client for the **SmartrentAI** House Rental & Property Management Platform.
+This directory contains the React 19 + Vite frontend client for the **Rentify** House Rental & Property Management Platform.
 
 ---
 

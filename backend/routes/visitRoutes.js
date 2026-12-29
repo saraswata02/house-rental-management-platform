@@ -6,12 +6,12 @@ const {
     selectAlternateDate, rescheduleVisit, cancelVisit
     , deleteVisit
 } = require('../controllers/visitController');
-const { protect, tenantOnly, landlordOnly } = require('../middleware/authMiddleware');
+const { protect, tenantOnly, landlordOnly, requireCompleteProfile } = require('../middleware/authMiddleware');
 
 router.post('/', protect, tenantOnly, bookVisit);
 router.get('/my-visits', protect, tenantOnly, getMyVisits);
 router.get('/for-owner', protect, landlordOnly, getVisitsForOwner);
-router.get('/:id', protect, getVisitById);
+router.get('/:id', protect, requireCompleteProfile, getVisitById);
 router.patch('/:id/status', protect, landlordOnly, updateVisitStatus);
 router.patch('/:id/reschedule-request', protect, landlordOnly, requestReschedule);
 router.patch('/:id/select-date', protect, tenantOnly, selectAlternateDate);

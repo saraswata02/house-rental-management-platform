@@ -1,7 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import OwnerNavbar from "../components/OwnerNavbar";
-import Footer from "../components/Footer";
 import { useState, useEffect } from "react";
 import BookVisitModal from "../components/BookVisitModal";
 import PropertyMap from "../components/PropertyMap";
@@ -206,7 +205,6 @@ function PropertyDetails() {
         availableDates={property.availableDates || []}
         propertyTitle={property.title}
       />
-      <Footer />
     </div>
   );
 }

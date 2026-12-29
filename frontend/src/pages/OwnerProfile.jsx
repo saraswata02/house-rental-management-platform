@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import OwnerNavbar from "../components/OwnerNavbar";
-import Footer from "../components/Footer";
 import "../styles/ownerProfile.css";
 import api from "../utils/api";
 
@@ -32,6 +31,8 @@ function OwnerProfile() {
           localStorage.setItem("user", JSON.stringify({ ...currentUser, ...data }));
         }
         setProfileCompleted(Boolean(data.profileCompleted));
+        setEditing(!data.profileCompleted);
+        setShowAddress(!data.profileCompleted);
         setProfile({
           name: `${data.firstName} ${data.lastName}`,
           userId: data.userId || "",
@@ -68,10 +69,10 @@ function OwnerProfile() {
   const handleSave = async () => {
     try {
       setSaving(true);
-      const [firstName, ...rest] = profile.name.split(" ");
+      const [firstName, ...rest] = profile.name.trim().split(/\s+/);
       const { data } = await api.put("/users/profile", {
         firstName,
-        lastName: rest.join(" "),
+        lastName: rest.join(" ") || firstName,
         phone: profile.phone,
         dob: profile.dob,
         gender: profile.gender,
@@ -97,8 +98,8 @@ function OwnerProfile() {
         passwordSet: data.passwordSet ?? prev.passwordSet,
       }));
       setEditing(false);
-    } catch {
-      alert("Failed to save profile.");
+    } catch (error) {
+      alert(error.response?.data?.message || "Failed to save profile.");
     } finally {
       setSaving(false);
     }
@@ -138,6 +139,20 @@ function OwnerProfile() {
     }
   };
 
+  const missingProfileFields = [
+    !profile.name.trim() && "Full name",
+    !profile.phone.trim() && "Phone",
+    !profile.dob && "Date of birth",
+    !profile.gender && "Gender",
+    !profile.passwordSet && "Password",
+    !profile.street.trim() && "Street",
+    !profile.area.trim() && "Area",
+    !profile.district.trim() && "District",
+    !profile.city.trim() && "City",
+    !profile.state.trim() && "State",
+    !profile.pincode.trim() && "Pincode",
+  ].filter(Boolean);
+
   if (loading) return <div style={{ padding: "40px" }}>Loading profile...</div>;
 
   return (
@@ -146,6 +161,14 @@ function OwnerProfile() {
 
       <div className="profile-container">
         <h1>My Profile</h1>
+        {!profileCompleted && (
+          <p role="status" style={{ marginBottom: "16px", color: "#92400e", background: "#fef3c7", padding: "12px 16px", borderRadius: "8px" }}>
+            Complete your personal details and address below, save your changes, then mark your profile complete to unlock owner features.
+            {!profile.passwordSet && " Set a password below to finish setting up your Google account."}
+            {missingProfileFields.length > 0 && ` Still needed: ${missingProfileFields.join(", ")}.`}
+            {missingProfileFields.length === 0 && editing && " Save your changes to enable profile completion."}
+          </p>
+        )}
 
         <div className="profile-card">
           <div className="profile-image-wrapper">
@@ -257,7 +280,7 @@ function OwnerProfile() {
             <button
               className="save-btn"
               onClick={handleCompleteProfile}
-              disabled={saving || editing || !profile.name.trim() || !profile.email.trim() || !profile.phone.trim() || !profile.dob || !profile.gender || !profile.passwordSet || !profile.street.trim() || !profile.area.trim() || !profile.district.trim() || !profile.city.trim() || !profile.state.trim() || !profile.pincode.trim()}
+              disabled={saving || editing || missingProfileFields.length > 0}
             >
               {saving ? "Confirming..." : "Mark Profile Completed"}
             </button>
@@ -265,7 +288,6 @@ function OwnerProfile() {
         </div>
       </div>
 
-      <Footer />
     </div>
   );
 }

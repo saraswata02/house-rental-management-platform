@@ -1,16 +1,17 @@
 import "../styles/footer.css";
+import BrandLogo from "./BrandLogo";
 function Footer() {
   return (
     <footer className="footer">
 
-      <h3>SMARTRENT-AI</h3>
+      <BrandLogo variant="footer" />
 
       <p>
         Find • Compare • Rent Smartly
       </p>
  
        <p className="copyright">
-        © SmartRent-AI 2026. All Rights Reserved.
+        © Rentify 2026. All Rights Reserved.
       </p> 
     </footer>
   );

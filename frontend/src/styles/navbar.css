@@ -33,20 +33,6 @@
     z-index:999;
 }
 
-.logo h2{
-
-    font-size:34px;
-
-    color:#2563eb;
-
-    font-weight:800;
-
-    text-shadow:
-        0 0 6px cyan,
-        0 0 12px #3b82f6,
-        0 0 20px #8b5cf6;
-}
-
 .nav-links{
 
     display:flex;

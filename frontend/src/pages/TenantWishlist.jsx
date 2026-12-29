@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import "../styles/tenantWishlist.css";
 import api from "../utils/api";
 
@@ -118,7 +117,6 @@ function TenantWishlist() {
                 )}
             </div>
 
-            <Footer />
         </div>
     );
 }

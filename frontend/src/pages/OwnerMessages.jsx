@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import OwnerNavbar from "../components/OwnerNavbar";
-import Footer from "../components/Footer";
 import "../styles/ownerMessages.css";
 import api from "../utils/api";
 
@@ -293,7 +292,6 @@ function OwnerMessages() {
                 </div>
             </div>
 
-            <Footer />
         </div>
     );
 }

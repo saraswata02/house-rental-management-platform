@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import Footer from "../components/Footer";
+import BrandLogo from "../components/BrandLogo";
 import "../styles/home.css";
 
 
@@ -11,7 +11,7 @@ function Home() {
       <div className="overlay">
 
         <div className="auth-navbar">
-          <h2>SMARTRENT-AI</h2>
+          <BrandLogo />
         </div>
 
         <div className="hero">
@@ -41,8 +41,6 @@ function Home() {
         </div>
 
       </div>
-
-      <Footer />
 
     </div>
   );

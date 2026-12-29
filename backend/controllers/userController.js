@@ -83,21 +83,25 @@ const completeProfile = async (req, res) => {
         const user = await User.findById(req.user._id);
         if (!user) return res.status(404).json({ message: 'User not found' });
 
-        const requiredFields = [user.firstName, user.lastName, user.email, user.phone, user.dob, user.gender];
+        const missingFields = [];
+        if (!String(user.firstName || '').trim()) missingFields.push('first name');
+        if (!String(user.lastName || '').trim()) missingFields.push('last name');
+        if (!String(user.email || '').trim()) missingFields.push('email');
+        if (!String(user.phone || '').trim()) missingFields.push('phone');
+        if (!String(user.dob || '').trim()) missingFields.push('date of birth');
+        if (!String(user.gender || '').trim()) missingFields.push('gender');
         if (user.role === 'landlord') {
-            requiredFields.push(
-                user.address.street,
-                user.address.area,
-                user.address.district,
-                user.address.city,
-                user.address.state,
-                user.address.pincode,
-            );
+            if (!String(user.address?.street || '').trim()) missingFields.push('street');
+            if (!String(user.address?.area || '').trim()) missingFields.push('area');
+            if (!String(user.address?.district || '').trim()) missingFields.push('district');
+            if (!String(user.address?.city || '').trim()) missingFields.push('city');
+            if (!String(user.address?.state || '').trim()) missingFields.push('state');
+            if (!String(user.address?.pincode || '').trim()) missingFields.push('pincode');
         }
-        if (!user.passwordSet) requiredFields.push('');
-        if (requiredFields.some((value) => !String(value || '').trim())) {
+        if (!user.passwordSet) missingFields.push('password');
+        if (missingFields.length) {
             return res.status(400).json({
-                message: 'Please save all required profile details before marking your profile complete. Profile photo is optional.',
+                message: `Please complete and save these profile fields before continuing: ${missingFields.join(', ')}. Profile photo is optional.`,
             });
         }
 

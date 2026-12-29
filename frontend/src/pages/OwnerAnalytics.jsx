@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import OwnerNavbar from "../components/OwnerNavbar";
-import Footer from "../components/Footer";
 import "../styles/ownerAnalytics.css";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
 import api from "../utils/api";
@@ -96,7 +95,6 @@ function OwnerAnalytics() {
           </div>
         </div>
       </div>
-      <Footer />
     </div>
   );
 }

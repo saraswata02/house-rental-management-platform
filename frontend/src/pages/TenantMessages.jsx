@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import "../styles/tenantMessages.css";
 import api from "../utils/api";
 
@@ -321,7 +320,6 @@ function TenantMessages() {
                 </div>
             </div>
 
-            <Footer />
         </div>
     );
 }

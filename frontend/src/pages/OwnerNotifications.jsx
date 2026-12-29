@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import OwnerNavbar from "../components/OwnerNavbar";
-import Footer from "../components/Footer";
 import "../styles/ownerNotifications.css";
 import api from "../utils/api";
 
@@ -159,7 +158,6 @@ function OwnerNotifications() {
           })
         )}
       </div>
-      <Footer />
     </div>
   );
 }

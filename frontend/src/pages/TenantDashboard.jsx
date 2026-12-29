@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import PropertyCard from "../components/PropertyCard";
 import HeroSlider from "../components/HeroSlider";
 import QuickStats from "../components/QuickStats";
@@ -191,7 +190,7 @@ function TenantDashboard() {
         </section>
 
         <section className="why-section">
-          <h2>Why Choose SmartRent-AI?</h2>
+          <h2>Why Choose Rentify?</h2>
           <p className="why-subtitle">Experience a smarter and safer way to find your perfect rental home.</p>
           <div className="why-grid">
             <div className="why-card"><div className="why-icon">🤖</div><h3>AI Recommendations</h3><p>Get personalized rental suggestions based on your preferences.</p></div>
@@ -202,7 +201,6 @@ function TenantDashboard() {
           </div>
         </section>
       </main>
-      <Footer />
     </div>
   );
 }

@@ -37,15 +37,15 @@ function App() {
         <Route path="/property/:id" element={<PropertyDetails />} />
 
         {/* Tenant-only routes */}
-        <Route path="/tenant-dashboard" element={<ProtectedRoute requiredRole="tenant"><TenantDashboard /></ProtectedRoute>} />
+        <Route path="/tenant-dashboard" element={<ProtectedRoute requiredRole="tenant" allowIncompleteProfile><TenantDashboard /></ProtectedRoute>} />
         <Route path="/my-appointments" element={<ProtectedRoute requiredRole="tenant"><MyAppointments /></ProtectedRoute>} />
         <Route path="/tenant-notifications" element={<ProtectedRoute requiredRole="tenant"><TenantNotifications /></ProtectedRoute>} />
-        <Route path="/tenant-profile" element={<ProtectedRoute requiredRole="tenant"><TenantProfile /></ProtectedRoute>} />
+        <Route path="/tenant-profile" element={<ProtectedRoute requiredRole="tenant" allowIncompleteProfile><TenantProfile /></ProtectedRoute>} />
         <Route path="/tenant-messages" element={<ProtectedRoute requiredRole="tenant"><TenantMessages /></ProtectedRoute>} />
         <Route path="/tenant-wishlist" element={<ProtectedRoute requiredRole="tenant"><TenantWishlist /></ProtectedRoute>} />
 
         {/* Owner-only routes */}
-        <Route path="/owner-dashboard" element={<ProtectedRoute requiredRole="landlord"><OwnerDashboard /></ProtectedRoute>} />
+        <Route path="/owner-dashboard" element={<ProtectedRoute requiredRole="landlord" allowIncompleteProfile><OwnerDashboard /></ProtectedRoute>} />
         <Route path="/owner-properties" element={<ProtectedRoute requiredRole="landlord"><MyProperties /></ProtectedRoute>} />
         <Route path="/add-property" element={<ProtectedRoute requiredRole="landlord"><AddProperty /></ProtectedRoute>} />
         <Route path="/edit-property/:id" element={<ProtectedRoute requiredRole="landlord"><EditProperty /></ProtectedRoute>} />
@@ -54,7 +54,7 @@ function App() {
         <Route path="/owner-analytics" element={<ProtectedRoute requiredRole="landlord"><OwnerAnalytics /></ProtectedRoute>} />
         <Route path="/owner-messages" element={<ProtectedRoute requiredRole="landlord"><OwnerMessages /></ProtectedRoute>} />
         <Route path="/owner-notifications" element={<ProtectedRoute requiredRole="landlord"><OwnerNotifications /></ProtectedRoute>} />
-        <Route path="/owner-profile" element={<ProtectedRoute requiredRole="landlord"><OwnerProfile /></ProtectedRoute>} />
+        <Route path="/owner-profile" element={<ProtectedRoute requiredRole="landlord" allowIncompleteProfile><OwnerProfile /></ProtectedRoute>} />
       </Routes>
     </BrowserRouter>
   );

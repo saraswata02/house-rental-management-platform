@@ -9,14 +9,14 @@ const {
     deleteMessageForEveryone,
     deleteConversation,
 } = require('../controllers/messageController');
-const { protect } = require('../middleware/authMiddleware');
+const { protect, requireCompleteProfile } = require('../middleware/authMiddleware');
 
-router.get('/conversations', protect, getConversations);
-router.post('/send', protect, sendMessage);
-router.put('/:messageId', protect, updateMessage);
-router.delete('/:messageId/everyone', protect, deleteMessageForEveryone);
-router.delete('/:messageId', protect, deleteMessage);
-router.delete('/conversation/:userId', protect, deleteConversation);
-router.get('/:userId', protect, getChatMessages);
+router.get('/conversations', protect, requireCompleteProfile, getConversations);
+router.post('/send', protect, requireCompleteProfile, sendMessage);
+router.put('/:messageId', protect, requireCompleteProfile, updateMessage);
+router.delete('/:messageId/everyone', protect, requireCompleteProfile, deleteMessageForEveryone);
+router.delete('/:messageId', protect, requireCompleteProfile, deleteMessage);
+router.delete('/conversation/:userId', protect, requireCompleteProfile, deleteConversation);
+router.get('/:userId', protect, requireCompleteProfile, getChatMessages);
 
 module.exports = router;

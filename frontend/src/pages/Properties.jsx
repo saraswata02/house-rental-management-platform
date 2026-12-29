@@ -1,6 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
 import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
 import PropertyCard from "../components/PropertyCard";
 import "../styles/properties.css";
 import PropertyFilter from "../components/PropertyFilter";
@@ -117,7 +116,6 @@ function Properties() {
         </div>
       </div>
 
-      <Footer />
     </div>
   );
 }

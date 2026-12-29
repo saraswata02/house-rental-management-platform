@@ -1,5 +1,4 @@
 import OwnerNavbar from "../components/OwnerNavbar";
-import Footer from "../components/Footer";
 import { useState, useEffect } from "react";
 import "../styles/addProperty.css";
 import api from "../utils/api";
@@ -337,7 +336,6 @@ function AddProperty() {
           }
         }}
       />
-      <Footer />
     </div>
   );
 }

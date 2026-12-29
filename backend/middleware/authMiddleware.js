@@ -22,19 +22,26 @@ const protect = async (req, res, next) => {
 };
 
 const landlordOnly = (req, res, next) => {
-    if (req.user && req.user.role === 'landlord') {
-        next();
-    } else {
-        res.status(403).json({ message: 'Access denied: Landlords only' });
+    if (!req.user || req.user.role !== 'landlord') {
+        return res.status(403).json({ message: 'Access denied: Landlords only' });
     }
+    return requireCompleteProfile(req, res, next);
 };
 
 const tenantOnly = (req, res, next) => {
-    if (req.user && req.user.role === 'tenant') {
-        next();
-    } else {
-        res.status(403).json({ message: 'Access denied: Tenants only' });
+    if (!req.user || req.user.role !== 'tenant') {
+        return res.status(403).json({ message: 'Access denied: Tenants only' });
     }
+    return requireCompleteProfile(req, res, next);
 };
 
-module.exports = { protect, landlordOnly, tenantOnly };
+const requireCompleteProfile = (req, res, next) => {
+    if (!req.user?.profileCompleted) {
+        return res.status(403).json({
+            message: 'Please complete your profile before using this feature.',
+        });
+    }
+    return next();
+};
+
+module.exports = { protect, landlordOnly, tenantOnly, requireCompleteProfile };
