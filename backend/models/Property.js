@@ -7,6 +7,14 @@ const propertySchema = new mongoose.Schema({
     district:    { type: String, required: true, trim: true },
     city:        { type: String, required: true, trim: true },
     location:    { type: String, required: true, trim: true },
+    googleMapsUrl: { type: String, trim: true, default: '' },
+    googleMapsCoordinates: {
+        type: new mongoose.Schema({
+            lat: { type: Number, required: true, min: -90, max: 90 },
+            lng: { type: Number, required: true, min: -180, max: 180 },
+        }, { _id: false }),
+        default: undefined,
+    },
     preferredLifestyle: {
         type: String,
         enum: ['Family', 'Student', 'Bachelor', 'Working Professional'],

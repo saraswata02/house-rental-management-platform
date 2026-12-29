@@ -4,6 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import "../styles/editProperty.css";
 import api from "../utils/api";
 import SubscriptionModal from "../components/SubscriptionModal";
+import { PropertyLocationPicker } from "../components/PropertyLocationPicker";
 
 function EditProperty() {
   const { id } = useParams();
@@ -35,6 +36,7 @@ function EditProperty() {
   const [dateInput, setDateInput] = useState("");
   const [showSubModal, setShowSubModal] = useState(false);
   const [isPro, setIsPro] = useState(false);
+  const [coordinates, setCoordinates] = useState(null);
 
   useEffect(() => {
     // MOCK FOR TESTING: Always start as 'free' so Pro mode resets on refresh
@@ -63,6 +65,11 @@ function EditProperty() {
           bathrooms: data.bathrooms || 1,
           amenities: (data.amenities || []).join(", "),
         });
+        const savedCoordinates = data.googleMapsCoordinates ||
+          (!data.googleMapsUrl && Number.isFinite(data.lat) && Number.isFinite(data.lng)
+            ? { lat: data.lat, lng: data.lng }
+            : null);
+        setCoordinates(savedCoordinates);
         setAvailableDates(data.availableDates || []);
         setPreviewImages(data.images || []);
       } catch (err) {
@@ -113,6 +120,13 @@ function EditProperty() {
       Object.entries(form).forEach(([key, val]) => {
         if (key !== 'amenities') formData.append(key, val);
       });
+      if (!coordinates) {
+        setError("Please select the property's location on the map.");
+        setSaving(false);
+        return;
+      }
+      formData.append("lat", coordinates.lat);
+      formData.append("lng", coordinates.lng);
       // Amenities: split comma-string into individual entries for multer
       form.amenities.split(',').map(a => a.trim()).filter(Boolean).forEach(a => formData.append('amenities', a));
       formData.append("availableDates", JSON.stringify(availableDates));
@@ -165,6 +179,10 @@ function EditProperty() {
               <label>Location / Area</label>
               <input type="text" name="location" value={form.location} onChange={handleChange} required />
             </div>
+          </div>
+          <div className="form-group">
+            <label>Pin Property Location <span aria-hidden="true">*</span></label>
+            <PropertyLocationPicker value={coordinates} onChange={setCoordinates} />
           </div>
           <div className="form-group">
             <label>Preferred Lifestyle</label>

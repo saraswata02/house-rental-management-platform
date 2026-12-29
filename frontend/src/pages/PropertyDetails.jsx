@@ -3,7 +3,7 @@ import Navbar from "../components/Navbar";
 import OwnerNavbar from "../components/OwnerNavbar";
 import { useState, useEffect } from "react";
 import BookVisitModal from "../components/BookVisitModal";
-import PropertyMap from "../components/PropertyMap";
+import PropertyMap from "../components/PropertyLocationPicker";
 import "../styles/propertyDetails.css";
 import api from "../utils/api";
 
@@ -63,6 +63,10 @@ function PropertyDetails() {
   if (!property) return <div style={{ padding: "40px", textAlign: "center" }}>Property not found.</div>;
 
   const resolvedMainImage = getImageSrc(selectedImage);
+  const mapCoordinates = property.googleMapsCoordinates ||
+    (!property.googleMapsUrl && Number.isFinite(property.lat) && Number.isFinite(property.lng)
+      ? { lat: property.lat, lng: property.lng }
+      : null);
 
   return (
     <div className="property-details-page">
@@ -148,16 +152,20 @@ function PropertyDetails() {
             {userRole !== "landlord" && (
               <>
                 <section className="property-map">
-                  <h2>Location</h2>
-                  <PropertyMap lat={property.lat} lng={property.lng} />
+                  <h2>Property Location</h2>
+                  {mapCoordinates ? (
+                    <PropertyMap lat={mapCoordinates.lat} lng={mapCoordinates.lng} />
+                  ) : (
+                    <p>This property does not have a pinned map location yet.</p>
+                  )}
                   <div className="map-buttons">
                     <a
-                      href={`https://www.google.com/maps/dir/?api=1&destination=${property.lat},${property.lng}`}
+                      href={property.googleMapsUrl || `https://www.google.com/maps/dir/?api=1&destination=${mapCoordinates?.lat ?? property.lat},${mapCoordinates?.lng ?? property.lng}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="direction-btn"
                     >
-                      🧭 Get Directions
+                      📍 Get Directions
                     </a>
                   </div>
                 </section>

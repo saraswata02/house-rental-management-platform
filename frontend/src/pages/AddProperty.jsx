@@ -4,6 +4,7 @@ import "../styles/addProperty.css";
 import api from "../utils/api";
 import { useNavigate } from "react-router-dom";
 import SubscriptionModal from "../components/SubscriptionModal";
+import { PropertyLocationPicker } from "../components/PropertyLocationPicker";
 
 function AddProperty() {
   const navigate = useNavigate();
@@ -43,6 +44,7 @@ function AddProperty() {
 
   const AMENITY_OPTIONS = ["Parking", "Lift", "Wi-Fi", "Air Conditioning", "Power Backup", "Security", "Garden", "Gym"];
   const [selectedAmenities, setSelectedAmenities] = useState([]);
+  const [coordinates, setCoordinates] = useState(null);
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -81,6 +83,10 @@ function AddProperty() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!coordinates) {
+      setError("Please select the property's location on the map.");
+      return;
+    }
     if (!form.title || !form.state || !form.district || !form.city || !form.location || !form.preferredLifestyle || !form.rent || !form.description) {
       setError("Please fill all required fields.");
       return;
@@ -93,6 +99,8 @@ function AddProperty() {
       Object.entries(form).forEach(([key, val]) => {
         if (key !== 'amenities') formData.append(key, val);
       });
+      formData.append("lat", coordinates.lat);
+      formData.append("lng", coordinates.lng);
       // Append amenities individually
       selectedAmenities.forEach((a) => formData.append("amenities", a));
       // Append availableDates JSON
@@ -147,6 +155,10 @@ function AddProperty() {
               <label>Location / Area</label>
               <input type="text" name="location" placeholder="Patia, Khandagiri" onChange={handleChange} required />
             </div>
+          </div>
+          <div className="form-group">
+            <label>Pin Property Location <span aria-hidden="true">*</span></label>
+            <PropertyLocationPicker value={coordinates} onChange={setCoordinates} />
           </div>
 
           <div className="form-group">

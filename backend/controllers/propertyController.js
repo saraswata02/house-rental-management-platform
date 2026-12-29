@@ -2,6 +2,7 @@ const Property = require('../models/Property');
 const Notification = require('../models/Notification');
 const Visit = require('../models/Visit');
 const path = require('path');
+const { isGoogleMapsUrl, extractGoogleMapsCoordinates } = require('../utils/googleMapsLocation');
 
 // @desc    Get all properties (with optional filters)
 // @route   GET /api/properties
@@ -99,6 +100,7 @@ const createProperty = async (req, res) => {
             district,
             city,
             location,
+            googleMapsUrl,
             preferredLifestyle,
             rent,
             bhk,
@@ -112,6 +114,30 @@ const createProperty = async (req, res) => {
 
         if (!title || !description || !state || !district || !city || !location || !preferredLifestyle || !rent) {
             return res.status(400).json({ message: 'Please fill all required property details.' });
+        }
+        if (googleMapsUrl && !isGoogleMapsUrl(googleMapsUrl)) {
+            return res.status(400).json({ message: 'Please provide a valid Google Maps location link.' });
+        }
+        const hasLatitude = lat !== undefined && String(lat).trim() !== '';
+        const hasLongitude = lng !== undefined && String(lng).trim() !== '';
+        if (hasLatitude !== hasLongitude) {
+            return res.status(400).json({ message: 'Please provide both latitude and longitude.' });
+        }
+        const submittedCoordinates = hasLatitude
+            ? { lat: Number(lat), lng: Number(lng) }
+            : null;
+        if (submittedCoordinates && (
+            !Number.isFinite(submittedCoordinates.lat) ||
+            !Number.isFinite(submittedCoordinates.lng) ||
+            submittedCoordinates.lat < -90 ||
+            submittedCoordinates.lat > 90 ||
+            submittedCoordinates.lng < -180 ||
+            submittedCoordinates.lng > 180
+        )) {
+            return res.status(400).json({ message: 'Please provide valid map coordinates.' });
+        }
+        if (!submittedCoordinates && !googleMapsUrl) {
+            return res.status(400).json({ message: 'Please select the property location on the map.' });
         }
 
         let dates = [];
@@ -146,14 +172,16 @@ const createProperty = async (req, res) => {
             district,
             city,
             location,
+            googleMapsUrl: googleMapsUrl?.trim() || '',
+            googleMapsCoordinates: submittedCoordinates || extractGoogleMapsCoordinates(googleMapsUrl),
             preferredLifestyle,
             rent: Number(rent),
             bhk,
             propertyType: propertyType || 'Apartment',
             images,
             amenities: amenities ? (Array.isArray(amenities) ? amenities : amenities.split(',')) : [],
-            lat: lat ? Number(lat) : 20.2961,
-            lng: lng ? Number(lng) : 85.8245,
+            lat: submittedCoordinates?.lat ?? 20.2961,
+            lng: submittedCoordinates?.lng ?? 85.8245,
             bathrooms: bathrooms ? Number(bathrooms) : 1,
             availableDates: dates,
             landlord: req.user._id,
@@ -185,13 +213,45 @@ const updateProperty = async (req, res) => {
             return res.status(403).json({ message: 'Not authorized to update this property' });
         }
 
-        const { title, description, state, district, city, location, preferredLifestyle, rent, bhk, amenities, availabilityStatus, availableDates } = req.body;
+        const { title, description, state, district, city, location, googleMapsUrl, preferredLifestyle, rent, bhk, amenities, availabilityStatus, availableDates, lat, lng } = req.body;
+        if (googleMapsUrl && !isGoogleMapsUrl(googleMapsUrl)) {
+            return res.status(400).json({ message: 'Please provide a valid Google Maps location link.' });
+        }
         if (title) property.title = title;
         if (description) property.description = description;
         if (state) property.state = state;
         if (district) property.district = district;
         if (city) property.city = city;
         if (location) property.location = location;
+        if (googleMapsUrl !== undefined) {
+            property.googleMapsUrl = googleMapsUrl.trim();
+            property.googleMapsCoordinates = googleMapsUrl.trim()
+                ? extractGoogleMapsCoordinates(googleMapsUrl)
+                : undefined;
+        }
+        const hasLatitude = lat !== undefined && String(lat).trim() !== '';
+        const hasLongitude = lng !== undefined && String(lng).trim() !== '';
+        if (hasLatitude !== hasLongitude) {
+            return res.status(400).json({ message: 'Please provide both latitude and longitude.' });
+        }
+        if (hasLatitude) {
+            const submittedLat = Number(lat);
+            const submittedLng = Number(lng);
+            if (
+                !Number.isFinite(submittedLat) ||
+                !Number.isFinite(submittedLng) ||
+                submittedLat < -90 ||
+                submittedLat > 90 ||
+                submittedLng < -180 ||
+                submittedLng > 180
+            ) {
+                return res.status(400).json({ message: 'Please provide valid map coordinates.' });
+            }
+            property.lat = submittedLat;
+            property.lng = submittedLng;
+            property.googleMapsCoordinates = { lat: submittedLat, lng: submittedLng };
+            property.googleMapsUrl = '';
+        }
         if (preferredLifestyle) property.preferredLifestyle = preferredLifestyle;
         if (rent) property.rent = Number(rent);
         if (bhk) property.bhk = bhk;
